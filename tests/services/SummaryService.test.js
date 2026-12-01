@@ -1,9 +1,7 @@
-import { describe, it } from 'vitest';
-
-// TODO: Import expect from 'vitest'.
-// TODO: Import SummaryService from '../../src/services/SummaryService.js'.
-// TODO: Import Expense from '../../src/models/Expense.js'.
-// TODO: Import Salary from '../../src/models/Salary.js'.
+import { describe, it, expect } from 'vitest';
+import { SummaryService } from '../../src/services/SummaryService.js';
+import { Expense } from '../../src/models/Expense.js';
+import { Salary } from '../../src/models/Salary.js';
 
 describe('SummaryService', () => {
   // TODO: Make a fake ledger for your tests. It only needs a findAll()
@@ -31,12 +29,12 @@ describe('SummaryService', () => {
 
   // TODO: Replace each it.todo with an it test. Add any other cases you think of.
   describe('getSummary()', () => {
-    it.todo('returns all zeros when there are no expenses or salaries');
-    it.todo('adds up all salaries');
-    it.todo('adds up basic and extra expenses separately');
-    it.todo('calculates the total of all expenses');
-    it.todo('calculates savings as total salary minus total expenses');
-    it.todo('returns negative savings when expenses are higher than salary');
-    it.todo('rounds totals to 2 decimal places');
+    it.test('returns all zeros when there are no expenses or salaries');
+    it.test('adds up all salaries');
+    it.test('adds up basic and extra expenses separately');
+    it.test('calculates the total of all expenses');
+    it.test('calculates savings as total salary minus total expenses');
+    it.test('returns negative savings when expenses are higher than salary');
+    it.test('rounds totals to 2 decimal places');
   });
 });
