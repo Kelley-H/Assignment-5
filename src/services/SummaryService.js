@@ -17,11 +17,33 @@ export class SummaryService {
    * @returns {{ salary: number, basic: number, extra: number, total: number, savings: number }}
    */
   getSummary() {
-    // TODO: Add up the amounts of all salaries.
-    // TODO: Add up the expense amounts by category (basic and extra),
-    //       and the overall total of all expenses.
-    // TODO: Calculate savings as total salary minus total expenses.
-    // TODO: Round every total to 2 decimal places.
-    return { salary: 0, basic: 0, extra: 0, total: 0, savings: 0 };
+    let salary = 0;
+    let basic = 0;
+    let extra = 0;
+
+    for (const s of this.salaries.findAll()) {
+      salary += s.amount;
+    }
+
+    for (const e of this.expenses.findAll()) {
+      if (e.category === 'basic') {
+        basic += e.amount;
+      }
+
+      if (e.category === 'extra') {
+        extra += e.amount;
+      }
+    }
+
+    const total = basic + extra;
+    const savings = salary - total;
+
+    return {
+      salary,
+      basic,
+      extra,
+      total,
+      savings,
+    };
   }
 }
